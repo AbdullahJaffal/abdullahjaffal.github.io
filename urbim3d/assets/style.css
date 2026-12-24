@@ -316,6 +316,8 @@ html[lang="ar"] .ps__tag { letter-spacing: 0; font-size: .88rem; text-transform:
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; }
 .st--ok { background: var(--brand); border-color: var(--brand); color: #fff; }
 .st--ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8FD0FF; box-shadow: 0 0 0 0 rgba(143,208,255,.7); animation: pulse 2.4s infinite; }
+.st--test { border-color: var(--accent); color: var(--brand); background: #fff; }   /* built, live testing continues */
+.st--test::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); box-shadow: 0 0 0 1.5px var(--accent); }
 .st--dev { border-color: var(--brand); color: var(--brand); background: var(--tint); }
 .st--dev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--brand); border-top-color: transparent; animation: spin 1.4s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -324,7 +326,7 @@ html[lang="ar"] .ps__tag { letter-spacing: 0; font-size: .88rem; text-transform:
 
 /* features */
 .feats { gap: 16px; grid-template-columns: repeat(4, 1fr); }
-.feats > .feat--wide { grid-column: span 2; }   /* 18 cards: the last row's two take the row */
+.feats > .feat--wide { grid-column: span 2; }   /* 26 cards: the last row's two take the row */
 .feat { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #fff; overflow: hidden; }
 .feat h3 { margin-top: 14px; }
 .feat p { margin-top: 6px; color: var(--muted); font-size: .95rem; }
@@ -352,14 +354,12 @@ html[dir="rtl"] .steps::after { transform-origin: right; animation-direction: re
 .step--later h3 { color: #5A6673; }
 
 /* roadmap — phases as nodes on a line */
-.road { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(10, 1fr); position: relative; }
-.road::before, .road::after { content: ""; position: absolute; top: 17px; height: 4px; border-radius: 2px; }
-.road::before { inset-inline: 5%; background: #343B44; }
-.road::after { inset-inline-start: 5%; width: 26%; background: linear-gradient(90deg, var(--accent) 75%, rgba(79,163,227,0)); box-shadow: 0 0 14px rgba(79,163,227,.5);
-               transform-origin: left; transform: scaleX(var(--fill, 1)); transition: transform 1.8s var(--ease) .2s; }
-html[dir="rtl"] .road::after { transform-origin: right; background: linear-gradient(-90deg, var(--accent) 75%, rgba(79,163,227,0)); }
-.js .road:not(.is-in)::after { --fill: 0; }
+.road { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(8, 1fr); row-gap: 40px; position: relative; }
 .road__i { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 4px; }
+/* the line runs from node to node; lit between two finished phases */
+.road__i::before { content: ""; position: absolute; z-index: -1; top: 17px; inset-inline-start: calc(50% + 19px); width: calc(100% - 38px); height: 4px; border-radius: 2px; background: #343B44; }
+.road__i:nth-child(8n)::before, .road__i:last-child::before { display: none; }
+.road__i.is-done:has(+ .is-done)::before { background: var(--accent); box-shadow: 0 0 14px rgba(79,163,227,.5); }
 .road__n { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--dark); border: 2px dashed #56616D; font: 600 .9rem var(--mono); color: #8C99A6; margin-bottom: 14px;
            transition: transform .3s var(--ease); }
 .road__i:hover .road__n { transform: scale(1.12); }
@@ -367,6 +367,9 @@ html[dir="rtl"] .road::after { transform-origin: right; background: linear-gradi
 .road__i small { margin-top: 6px; font-size: .74rem; color: #8592A0; }
 .road__i.is-done .road__n { background: var(--accent); border: 2px solid var(--accent); color: var(--dark); box-shadow: 0 0 18px rgba(79,163,227,.6); }
 .road__i.is-done small { color: var(--accent); }
+.road__i.is-test .road__n { border: 2px solid var(--accent); color: #fff; background: #1B4A6E; }
+.road__i.is-test b { color: #fff; }
+.road__i.is-test small { color: var(--accent); }
 .road__i.is-now .road__n { border: 2px solid var(--accent); color: var(--accent); background: #10273A; }
 .road__i.is-now .road__n::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); animation: ring 2.2s ease-out infinite; }
 @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
@@ -431,8 +434,8 @@ html[dir="rtl"] .road::after { transform-origin: right; background: linear-gradi
     .hero__in { grid-template-columns: 1fr; padding-block: 72px 104px; }
     .float--a { left: 8px; top: 56px; }
     .two, .two--form { grid-template-columns: 1fr; gap: 48px; }
-    .road { grid-template-columns: repeat(5, 1fr); row-gap: 34px; }
-    .road::before, .road::after { display: none; }
+    .road { grid-template-columns: repeat(4, 1fr); row-gap: 34px; }
+    .road__i::before { display: none; }
     .facts__in { grid-template-columns: repeat(2, 1fr); }
     .facts__in li:nth-child(3) { border-inline-start: 0; }
     .facts__in li:nth-child(3)::after { display: none; }
@@ -766,7 +769,7 @@ html[dir="rtl"] .form .captcha > div { transform-origin: 100% 0; }
 .spec .req li:hover { background: rgba(79,163,227,.08); padding-inline: 18px; }
 .req__ic { display: grid; place-items: center; height: 30px; border-radius: 8px; font: 600 .66rem var(--mono); font-style: normal; letter-spacing: .02em;
            color: #fff; background: linear-gradient(135deg, rgba(79,163,227,.4), rgba(13,100,97,.6)); border: 1px solid rgba(124,192,242,.4); direction: ltr; }
-.spec .req b { color: #fff; font-size: .95rem; }
+.spec .req b { color: #fff; font-size: .95rem; white-space: nowrap; }
 .spec .req span { display: inline-flex; align-items: center; gap: 8px; color: #AFC2D4; font-size: .82rem; text-align: end; justify-content: flex-end; }
 .spec .req span::after { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; }
 .spec .is-full span::after { background: #5CE0A0; box-shadow: 0 0 0 3px rgba(92,224,160,.18); }

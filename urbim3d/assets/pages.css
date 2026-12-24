@@ -198,3 +198,12 @@ html[dir="rtl"] .how__pipe i { animation-direction: reverse; }
 
 /* amounts and percentages always read left to right, also inside Arabic text */
 [data-p-pct], [data-p-early], [data-p-regular], [data-p-save], .plan .amount b, .plan .amount s, .pct { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* a three-column table does not fit a phone: each row becomes a short card, the first cell its heading */
+@media (max-width: 640px) {
+    .legal table, .legal tbody, .legal tr, .legal td { display: block; width: 100%; }
+    .legal tr:has(th) { display: none; }
+    .legal tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .legal td { padding: 2px 0; border: 0; color: var(--muted); overflow-wrap: anywhere; }
+    .legal td:first-child { color: var(--ink); font-weight: 500; }
+}
